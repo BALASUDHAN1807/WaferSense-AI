@@ -10,25 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ground: #edf0f3; --surface: #ffffff; --ink: #15212f; --muted: #5a6778; --line: #d6dce3;
-    --rail: #1a2738; --rail-ink: #c9d3df; --rail-dim: #8796a8;
-    --accent: #2557d6; --accent-soft: #e6edfc;
-    --stage: #1f2b3a; --stage-line: #3a4a5e;
+    --ground: #f4f7fc; --surface: #ffffff; --ink: #0f1f3d; --muted: #51607a; --line: #dbe3ef;
+    --rail: #ffffff; --rail-ink: #1f3157; --rail-dim: #6b7a93;
+    --accent: #1d4ed8; --accent-soft: #e8effd; --blue-deep: #1739a8;
+    --stage: #0f1f3d; --stage-line: #2e4a80;
     --pass: #1e8a4b; --rework: #c27400; --scrap: #c4302c; --none: #6f7b8a;
     --pass-soft: #e3f3ea; --rework-soft: #fbf0dd; --scrap-soft: #fae5e4; --none-soft: #eceff2;
     --r: 6px;
     color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ground: #121a24; --surface: #1a2430; --ink: #e4e9ef; --muted: #98a5b5; --line: #2c3949;
-      --rail: #0f1620; --rail-ink: #c9d3df; --rail-dim: #7c8a9c;
-      --accent: #6e93f0; --accent-soft: #1f2d4a;
-      --stage: #0e151e; --stage-line: #33445a;
-      --pass: #3bb26b; --rework: #e09a2a; --scrap: #e45a55; --none: #8794a4;
-      --pass-soft: #16301f; --rework-soft: #33270f; --scrap-soft: #3a1a19; --none-soft: #222c38;
-      color-scheme: dark;
-    }
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -42,22 +31,22 @@
 
   /* ---------- shell */
   .app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
-  .rail { background: var(--rail); color: var(--rail-ink); min-width: 0; }
+  .rail { background: var(--rail); color: var(--rail-ink); min-width: 0; border-right: 1px solid var(--line); }
   .railin { display: flex; flex-direction: column; padding: 20px 14px; position: sticky; top: 0; height: 100vh; }
-  .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 22px; color: #fff; text-decoration: none; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 22px; color: var(--ink); text-decoration: none; }
   .brand svg { flex: none; }
   .brand b { font-weight: 600; font-size: 1.05rem; letter-spacing: .1px; display: block; line-height: 1.2; }
   .brand small { color: var(--rail-dim); font-size: .78rem; }
   .rail nav { display: flex; flex-direction: column; gap: 2px; }
   .rail nav button { all: unset; cursor: pointer; padding: 9px 10px; border-radius: var(--r); color: var(--rail-ink); font-size: .93rem; display: flex; gap: 10px; align-items: center; }
   .rail nav button svg { opacity: .7; flex: none; }
-  .rail nav button:hover { background: rgba(255,255,255,.06); }
-  .rail nav button.on { background: rgba(110,147,240,.16); color: #fff; }
+  .rail nav button:hover { background: var(--accent-soft); }
+  .rail nav button.on { background: var(--accent); color: #fff; font-weight: 500; }
   .rail nav button.on svg { opacity: 1; }
-  .rail nav button:focus-visible { outline: 2px solid #6e93f0; }
+  .rail nav button:focus-visible { outline: 2px solid var(--accent); }
   .rail .navgroup { color: var(--rail-dim); font-size: .78rem; padding: 16px 10px 4px; }
   .rail .foot { margin-top: auto; font-size: .78rem; color: var(--rail-dim); padding: 0 8px; line-height: 1.5; }
-  .rail .foot a { color: var(--rail-ink); }
+  .rail .foot a { color: var(--accent); }
 
   .work { padding: 22px 28px 48px; min-width: 0; }
   .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
@@ -72,7 +61,7 @@
   .bench { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
   .surface { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; }
   .surface + .surface, .bench + .surface, .surface + .note { margin-top: 18px; }
-  .surface h2 { font-size: 1rem; font-weight: 600; margin: 0 0 10px; }
+  .surface h2 { font-size: 1rem; font-weight: 600; margin: 0 0 10px; color: var(--blue-deep); }
   .note { color: var(--muted); font-size: .86rem; max-width: 80ch; margin: 18px 0 0; }
 
   /* the camera viewport */
@@ -195,12 +184,16 @@
   .prose p { max-width: 72ch; margin: 0 0 10px; }
   ol.pipeline + .surface { margin-top: 18px; }
 
+  th { background: var(--accent-soft); color: var(--blue-deep) !important; font-weight: 600 !important; }
+  .kpi b { color: var(--accent); }
+  .top h1 { color: var(--ink); }
+
   @media (max-width: 1080px) {
     .bench { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
     .app { grid-template-columns: minmax(0, 1fr); }
-    .rail { position: sticky; top: 0; z-index: 10; }
+    .rail { position: sticky; top: 0; z-index: 10; border-right: 0; border-bottom: 1px solid var(--line); }
     .railin { position: static; height: auto; padding: 10px 12px 8px; }
     .brand { padding: 0 4px 8px; }
     .brand small, .rail .navgroup, .rail .foot { display: none; }
@@ -224,10 +217,8 @@
   <aside class="rail"><div class="railin">
     <a class="brand" href="/" aria-label="WaferSense home page">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-        <circle cx="15" cy="15" r="12.5" fill="none" stroke="#6e93f0" stroke-width="1.6"/>
-        <path d="M9.5 25.8h11" stroke="#1a2738" stroke-width="3"/>
-        <path d="M9.6 25.3h10.8" stroke="#6e93f0" stroke-width="1.6"/>
-        <g fill="#c9d3df"><rect x="9" y="9" width="5" height="5" rx=".6"/><rect x="16" y="9" width="5" height="5" rx=".6"/><rect x="9" y="16" width="5" height="5" rx=".6"/><rect x="16" y="16" width="5" height="5" rx=".6" fill="#e45a55"/></g>
+        <circle cx="15" cy="15" r="12.5" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+        <g fill="#1d4ed8"><rect x="9" y="9" width="5" height="5" rx=".6"/><rect x="16" y="9" width="5" height="5" rx=".6"/><rect x="9" y="16" width="5" height="5" rx=".6"/><rect x="16" y="16" width="5" height="5" rx=".6" fill="#e45a55"/></g>
       </svg>
       <span><b>WaferSense</b><small>Device inspection</small></span>
     </a>
