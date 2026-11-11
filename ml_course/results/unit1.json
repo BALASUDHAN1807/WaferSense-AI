@@ -1,0 +1,379 @@
+{
+  "shape": [
+    1500,
+    24
+  ],
+  "missing_values": 0,
+  "split_sizes": {
+    "train": 1020,
+    "test": 301,
+    "val": 179
+  },
+  "dtypes": {
+    "numeric_features": 18,
+    "categorical_targets": 2,
+    "identifiers": 4
+  },
+  "summary": {
+    "area_mm2": {
+      "mean": 1.4499,
+      "std": 1.7003,
+      "min": 0.0347,
+      "25%": 0.3611,
+      "50%": 0.7847,
+      "75%": 1.875,
+      "max": 11.1875
+    },
+    "length_mm": {
+      "mean": 2.6333,
+      "std": 1.816,
+      "min": 0.25,
+      "25%": 1.2823,
+      "50%": 2.1101,
+      "75%": 3.3574,
+      "max": 9.1803
+    },
+    "width_mm": {
+      "mean": 0.9595,
+      "std": 0.7474,
+      "min": 0.0833,
+      "25%": 0.3889,
+      "50%": 0.7313,
+      "75%": 1.346,
+      "max": 4.6011
+    },
+    "aspect_ratio": {
+      "mean": 5.0747,
+      "std": 5.7525,
+      "min": 1.0,
+      "25%": 1.3256,
+      "50%": 2.0909,
+      "75%": 7.119,
+      "max": 38.1249
+    },
+    "perimeter_mm": {
+      "mean": 6.6815,
+      "std": 4.3376,
+      "min": 0.4512,
+      "25%": 3.3229,
+      "50%": 5.5178,
+      "75%": 8.8117,
+      "max": 27.9755
+    },
+    "compactness": {
+      "mean": 0.4918,
+      "std": 0.3232,
+      "min": 0.0248,
+      "25%": 0.1685,
+      "50%": 0.5674,
+      "75%": 0.763,
+      "max": 2.1434
+    },
+    "solidity": {
+      "mean": 0.9221,
+      "std": 0.1601,
+      "min": 0.1889,
+      "25%": 0.9515,
+      "50%": 1.0,
+      "75%": 1.0,
+      "max": 1.0
+    },
+    "extent": {
+      "mean": 0.5827,
+      "std": 0.1969,
+      "min": 0.0867,
+      "25%": 0.4007,
+      "50%": 0.6587,
+      "75%": 0.7366,
+      "max": 1.0
+    },
+    "n_parts": {
+      "mean": 1.4647,
+      "std": 1.3046,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 1.0,
+      "75%": 1.0,
+      "max": 13.0
+    },
+    "mean_gray": {
+      "mean": 90.7396,
+      "std": 37.2603,
+      "min": 16.0776,
+      "25%": 68.2485,
+      "50%": 88.4245,
+      "75%": 108.1774,
+      "max": 207.9485
+    },
+    "std_gray": {
+      "mean": 9.9241,
+      "std": 4.2957,
+      "min": 1.8197,
+      "25%": 6.7539,
+      "50%": 9.6118,
+      "75%": 12.402,
+      "max": 33.8416
+    },
+    "contrast": {
+      "mean": 40.7841,
+      "std": 36.065,
+      "min": -51.7861,
+      "25%": 20.023,
+      "50%": 37.9831,
+      "75%": 57.964,
+      "max": 152.0113
+    },
+    "mean_saturation": {
+      "mean": 50.3977,
+      "std": 45.1587,
+      "min": 3.4516,
+      "25%": 19.3386,
+      "50%": 30.8232,
+      "75%": 62.5161,
+      "max": 174.8519
+    },
+    "mean_hue": {
+      "mean": 71.4916,
+      "std": 40.8907,
+      "min": 6.9091,
+      "25%": 32.6846,
+      "50%": 70.3243,
+      "75%": 102.7654,
+      "max": 173.918
+    },
+    "edge_strength": {
+      "mean": 84.0441,
+      "std": 52.1274,
+      "min": 11.4284,
+      "25%": 48.6073,
+      "50%": 73.9923,
+      "75%": 107.2242,
+      "max": 415.148
+    },
+    "edge_distance": {
+      "mean": 0.2729,
+      "std": 0.1071,
+      "min": 0.0403,
+      "25%": 0.2036,
+      "50%": 0.2822,
+      "75%": 0.35,
+      "max": 0.496
+    },
+    "centre_distance": {
+      "mean": 0.2556,
+      "std": 0.1212,
+      "min": 0.0046,
+      "25%": 0.1685,
+      "50%": 0.2445,
+      "75%": 0.3383,
+      "max": 0.5374
+    },
+    "body_mm": {
+      "mean": 9.4494,
+      "std": 1.4336,
+      "min": 7.0068,
+      "25%": 8.2141,
+      "50%": 9.4046,
+      "75%": 10.6711,
+      "max": 11.9952
+    }
+  },
+  "P_type": {
+    "crack": 0.1073,
+    "scratch": 0.3427,
+    "contamination": 0.3473,
+    "chip": 0.1013,
+    "missing_pin": 0.1013
+  },
+  "P_verdict": {
+    "PASS": 0.1433,
+    "REWORK": 0.3427,
+    "SCRAP": 0.514
+  },
+  "P_verdict_given_type": {
+    "crack": {
+      "PASS": 0.0,
+      "REWORK": 0.0,
+      "SCRAP": 1.0
+    },
+    "scratch": {
+      "PASS": 0.1965,
+      "REWORK": 0.465,
+      "SCRAP": 0.3385
+    },
+    "contamination": {
+      "PASS": 0.1708,
+      "REWORK": 0.5278,
+      "SCRAP": 0.3013
+    },
+    "chip": {
+      "PASS": 0.1645,
+      "REWORK": 0.0,
+      "SCRAP": 0.8355
+    },
+    "missing_pin": {
+      "PASS": 0.0,
+      "REWORK": 0.0,
+      "SCRAP": 1.0
+    }
+  },
+  "bayes_bright": {
+    "P_bright_given_type": {
+      "crack": 0.1056,
+      "scratch": 1.0,
+      "contamination": 1.0,
+      "chip": 0.8092,
+      "missing_pin": 0.8092
+    },
+    "P_bright": 0.8653,
+    "posterior_bayes": {
+      "crack": 0.0131,
+      "scratch": 0.396,
+      "contamination": 0.4014,
+      "chip": 0.0948,
+      "missing_pin": 0.0948
+    },
+    "posterior_counted": {
+      "crack": 0.0131,
+      "scratch": 0.396,
+      "contamination": 0.4014,
+      "chip": 0.0948,
+      "missing_pin": 0.0948
+    }
+  },
+  "independence_scrap_edge": {
+    "P_scrap": 0.514,
+    "P_near_edge": 0.1053,
+    "P_scrap_and_near": 0.0993,
+    "product": 0.0541,
+    "chi2": 128.22,
+    "p_value": 1.0044015110059883e-29
+  },
+  "length_by_type": {
+    "crack": {
+      "mean": 3.617,
+      "std": 1.289,
+      "5%": 1.675,
+      "50%": 3.467,
+      "95%": 5.901
+    },
+    "scratch": {
+      "mean": 3.742,
+      "std": 2.259,
+      "5%": 0.867,
+      "50%": 3.114,
+      "95%": 7.946
+    },
+    "contamination": {
+      "mean": 1.961,
+      "std": 1.006,
+      "5%": 0.583,
+      "50%": 1.816,
+      "95%": 3.833
+    },
+    "chip": {
+      "mean": 1.543,
+      "std": 0.451,
+      "5%": 0.816,
+      "50%": 1.505,
+      "95%": 2.246
+    },
+    "missing_pin": {
+      "mean": 1.236,
+      "std": 0.115,
+      "5%": 1.083,
+      "50%": 1.231,
+      "95%": 1.414
+    }
+  },
+  "top_correlations": [
+    [
+      "edge_distance",
+      "centre_distance",
+      -0.971
+    ],
+    [
+      "mean_gray",
+      "contrast",
+      0.955
+    ],
+    [
+      "length_mm",
+      "perimeter_mm",
+      0.9
+    ],
+    [
+      "area_mm2",
+      "width_mm",
+      0.891
+    ],
+    [
+      "compactness",
+      "extent",
+      0.824
+    ],
+    [
+      "aspect_ratio",
+      "compactness",
+      -0.721
+    ],
+    [
+      "std_gray",
+      "edge_strength",
+      0.698
+    ],
+    [
+      "perimeter_mm",
+      "solidity",
+      -0.682
+    ]
+  ],
+  "curve_fitting": {
+    "0": {
+      "train_rmse": 0.5235,
+      "val_rmse": 0.47431
+    },
+    "1": {
+      "train_rmse": 0.42496,
+      "val_rmse": 0.39192
+    },
+    "2": {
+      "train_rmse": 0.42246,
+      "val_rmse": 0.40996
+    },
+    "3": {
+      "train_rmse": 0.41707,
+      "val_rmse": 0.37884
+    },
+    "4": {
+      "train_rmse": 0.35522,
+      "val_rmse": 0.51673
+    },
+    "5": {
+      "train_rmse": 0.34617,
+      "val_rmse": 0.68609
+    },
+    "6": {
+      "train_rmse": 0.31477,
+      "val_rmse": 1.40223
+    },
+    "7": {
+      "train_rmse": 0.30446,
+      "val_rmse": 7.00714
+    },
+    "8": {
+      "train_rmse": 0.10777,
+      "val_rmse": 92.14599
+    },
+    "9": {
+      "train_rmse": 0.02477,
+      "val_rmse": 152.09508
+    },
+    "9_regularised": {
+      "train_rmse": 0.35605,
+      "val_rmse": 0.62391
+    }
+  },
+  "curve_fitting_n_train": 12,
+  "curve_fitting_n_val": 70
+}

@@ -1,0 +1,545 @@
+{
+  "n_fit": 1199,
+  "n_test": 301,
+  "cart": {
+    "max_depth": 10,
+    "min_leaf": 3,
+    "val_accuracy": 0.9776536312849162,
+    "leaves": 28,
+    "importances": {
+      "area_mm2": 0.4452,
+      "length_mm": 0.0127,
+      "width_mm": 0.0,
+      "aspect_ratio": 0.0254,
+      "perimeter_mm": 0.1284,
+      "compactness": 0.0,
+      "solidity": 0.0217,
+      "extent": 0.0,
+      "n_parts": 0.0,
+      "mean_gray": 0.2132,
+      "std_gray": 0.0,
+      "contrast": 0.0,
+      "mean_saturation": 0.004,
+      "mean_hue": 0.0006,
+      "edge_strength": 0.004,
+      "edge_distance": 0.1369,
+      "centre_distance": 0.008,
+      "body_mm": 0.0
+    },
+    "sklearn_test_accuracy": 0.9667774086378738
+  },
+  "adaboost": {
+    "tree_depth": 2,
+    "rounds": 100,
+    "val_accuracy": 0.994413407821229,
+    "learning_rate": 0.5
+  },
+  "cv": {
+    "Gradient boosting": {
+      "best_params": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "n_estimators": 300
+      },
+      "cv_accuracy": 0.9866666666666667
+    },
+    "Random forest": {
+      "best_params": {
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "n_estimators": 300
+      },
+      "cv_accuracy": 0.9791492329149232
+    },
+    "GAM (cubic splines + logistic)": {
+      "best_params": {
+        "logisticregression__C": 3,
+        "splinetransformer__n_knots": 8
+      },
+      "cv_accuracy": 0.9774860529986051
+    },
+    "RBF-kernel SVM (Unit 2)": {
+      "best_params": {
+        "C": 10,
+        "gamma": 0.05
+      },
+      "cv_accuracy": 0.9633124128312414
+    },
+    "Logistic regression (Unit 2)": {
+      "best_params": {
+        "C": 10
+      },
+      "cv_accuracy": 0.9049337517433752
+    }
+  },
+  "bma": {
+    "log_evidence_cv": {
+      "Gradient boosting": -69.09534091073859,
+      "Random forest": -95.68707550674262,
+      "GAM (cubic splines + logistic)": -96.49376044471805,
+      "RBF-kernel SVM (Unit 2)": -135.63393726043017,
+      "Logistic regression (Unit 2)": -302.6119760877893
+    },
+    "posterior_weights": {
+      "Gradient boosting": 0.9999999999959108,
+      "Random forest": 2.827199144311673e-12,
+      "GAM (cubic splines + logistic)": 1.2618786239335795e-12,
+      "RBF-kernel SVM (Unit 2)": 1.2666445876778247e-29,
+      "Logistic regression (Unit 2)": 3.84604100308326e-102
+    }
+  },
+  "results": {
+    "CART (from scratch)": {
+      "accuracy": 0.9667774086378738,
+      "macro_f1": 0.95793472977939,
+      "per_class": {
+        "PASS": {
+          "precision": 0.9069767441860465,
+          "recall": 0.9512195121951219,
+          "f1": 0.9285714285714286,
+          "support": 41
+        },
+        "REWORK": {
+          "precision": 0.9803921568627451,
+          "recall": 0.9615384615384616,
+          "f1": 0.970873786407767,
+          "support": 104
+        },
+        "SCRAP": {
+          "precision": 0.9743589743589743,
+          "recall": 0.9743589743589743,
+          "f1": 0.9743589743589743,
+          "support": 156
+        }
+      },
+      "confusion": [
+        [
+          39,
+          1,
+          1
+        ],
+        [
+          1,
+          100,
+          3
+        ],
+        [
+          3,
+          1,
+          152
+        ]
+      ],
+      "log_loss": 0.4812776157717866,
+      "train_seconds": 0.031007561000023998
+    },
+    "AdaBoost-SAMME (from scratch)": {
+      "accuracy": 0.9867109634551495,
+      "macro_f1": 0.9843873882434329,
+      "per_class": {
+        "PASS": {
+          "precision": 0.975609756097561,
+          "recall": 0.975609756097561,
+          "f1": 0.975609756097561,
+          "support": 41
+        },
+        "REWORK": {
+          "precision": 1.0,
+          "recall": 0.9807692307692307,
+          "f1": 0.9902912621359223,
+          "support": 104
+        },
+        "SCRAP": {
+          "precision": 0.9810126582278481,
+          "recall": 0.9935897435897436,
+          "f1": 0.9872611464968153,
+          "support": 156
+        }
+      },
+      "confusion": [
+        [
+          40,
+          0,
+          1
+        ],
+        [
+          0,
+          102,
+          2
+        ],
+        [
+          1,
+          0,
+          155
+        ]
+      ],
+      "log_loss": 0.2491182803262997,
+      "train_seconds": 0.8338149630000089
+    },
+    "Gradient boosting": {
+      "accuracy": 0.9833887043189369,
+      "macro_f1": 0.9866236565778168,
+      "per_class": {
+        "PASS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 41
+        },
+        "REWORK": {
+          "precision": 0.9805825242718447,
+          "recall": 0.9711538461538461,
+          "f1": 0.9758454106280193,
+          "support": 104
+        },
+        "SCRAP": {
+          "precision": 0.9808917197452229,
+          "recall": 0.9871794871794872,
+          "f1": 0.9840255591054313,
+          "support": 156
+        }
+      },
+      "confusion": [
+        [
+          41,
+          0,
+          0
+        ],
+        [
+          0,
+          101,
+          3
+        ],
+        [
+          0,
+          2,
+          154
+        ]
+      ],
+      "log_loss": 0.040493373069088276,
+      "train_seconds": 3.3878518509999367
+    },
+    "Random forest": {
+      "accuracy": 0.9833887043189369,
+      "macro_f1": 0.978556862924466,
+      "per_class": {
+        "PASS": {
+          "precision": 0.975,
+          "recall": 0.9512195121951219,
+          "f1": 0.9629629629629629,
+          "support": 41
+        },
+        "REWORK": {
+          "precision": 1.0,
+          "recall": 0.9711538461538461,
+          "f1": 0.9853658536585366,
+          "support": 104
+        },
+        "SCRAP": {
+          "precision": 0.975,
+          "recall": 1.0,
+          "f1": 0.9873417721518988,
+          "support": 156
+        }
+      },
+      "confusion": [
+        [
+          39,
+          0,
+          2
+        ],
+        [
+          1,
+          101,
+          2
+        ],
+        [
+          0,
+          0,
+          156
+        ]
+      ],
+      "log_loss": 0.07295538451176437,
+      "train_seconds": 0.69394924300002
+    },
+    "GAM (cubic splines + logistic)": {
+      "accuracy": 0.9767441860465116,
+      "macro_f1": 0.9783680485175771,
+      "per_class": {
+        "PASS": {
+          "precision": 0.9761904761904762,
+          "recall": 1.0,
+          "f1": 0.9879518072289156,
+          "support": 41
+        },
+        "REWORK": {
+          "precision": 0.9619047619047619,
+          "recall": 0.9711538461538461,
+          "f1": 0.9665071770334929,
+          "support": 104
+        },
+        "SCRAP": {
+          "precision": 0.987012987012987,
+          "recall": 0.9743589743589743,
+          "f1": 0.9806451612903225,
+          "support": 156
+        }
+      },
+      "confusion": [
+        [
+          41,
+          0,
+          0
+        ],
+        [
+          1,
+          101,
+          2
+        ],
+        [
+          0,
+          4,
+          152
+        ]
+      ],
+      "log_loss": 0.06584422964307639,
+      "train_seconds": 0.02293931100007285
+    },
+    "RBF-kernel SVM (Unit 2)": {
+      "accuracy": 0.9634551495016611,
+      "macro_f1": 0.9623700534918221,
+      "per_class": {
+        "PASS": {
+          "precision": 0.9523809523809523,
+          "recall": 0.975609756097561,
+          "f1": 0.963855421686747,
+          "support": 41
+        },
+        "REWORK": {
+          "precision": 0.9433962264150944,
+          "recall": 0.9615384615384616,
+          "f1": 0.9523809523809523,
+          "support": 104
+        },
+        "SCRAP": {
+          "precision": 0.9803921568627451,
+          "recall": 0.9615384615384616,
+          "f1": 0.970873786407767,
+          "support": 156
+        }
+      },
+      "confusion": [
+        [
+          40,
+          1,
+          0
+        ],
+        [
+          1,
+          100,
+          3
+        ],
+        [
+          1,
+          5,
+          150
+        ]
+      ],
+      "log_loss": 0.09207025411173823,
+      "train_seconds": 0.08359645900009127
+    },
+    "Logistic regression (Unit 2)": {
+      "accuracy": 0.893687707641196,
+      "macro_f1": 0.9094312820712623,
+      "per_class": {
+        "PASS": {
+          "precision": 0.9534883720930233,
+          "recall": 1.0,
+          "f1": 0.9761904761904762,
+          "support": 41
+        },
+        "REWORK": {
+          "precision": 0.8411214953271028,
+          "recall": 0.8653846153846154,
+          "f1": 0.8530805687203792,
+          "support": 104
+        },
+        "SCRAP": {
+          "precision": 0.9139072847682119,
+          "recall": 0.8846153846153846,
+          "f1": 0.8990228013029316,
+          "support": 156
+        }
+      },
+      "confusion": [
+        [
+          41,
+          0,
+          0
+        ],
+        [
+          1,
+          90,
+          13
+        ],
+        [
+          1,
+          17,
+          138
+        ]
+      ],
+      "log_loss": 0.24589128212572117,
+      "train_seconds": 0.027378827000006822
+    },
+    "Bayesian model averaging": {
+      "accuracy": 0.9833887043189369,
+      "macro_f1": 0.9866236565778168,
+      "per_class": {
+        "PASS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 41
+        },
+        "REWORK": {
+          "precision": 0.9805825242718447,
+          "recall": 0.9711538461538461,
+          "f1": 0.9758454106280193,
+          "support": 104
+        },
+        "SCRAP": {
+          "precision": 0.9808917197452229,
+          "recall": 0.9871794871794872,
+          "f1": 0.9840255591054313,
+          "support": 156
+        }
+      },
+      "confusion": [
+        [
+          41,
+          0,
+          0
+        ],
+        [
+          0,
+          101,
+          3
+        ],
+        [
+          0,
+          2,
+          154
+        ]
+      ],
+      "log_loss": 0.04049337306818859,
+      "train_seconds": null
+    },
+    "Soft-voting ensemble (GB + RF + SVM)": {
+      "accuracy": 0.9900332225913622,
+      "macro_f1": 0.9919998769211834,
+      "per_class": {
+        "PASS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 41
+        },
+        "REWORK": {
+          "precision": 0.9809523809523809,
+          "recall": 0.9903846153846154,
+          "f1": 0.9856459330143541,
+          "support": 104
+        },
+        "SCRAP": {
+          "precision": 0.9935483870967742,
+          "recall": 0.9871794871794872,
+          "f1": 0.9903536977491961,
+          "support": 156
+        }
+      },
+      "confusion": [
+        [
+          41,
+          0,
+          0
+        ],
+        [
+          0,
+          103,
+          1
+        ],
+        [
+          0,
+          2,
+          154
+        ]
+      ],
+      "log_loss": 0.05487990820486166,
+      "train_seconds": null
+    }
+  },
+  "unit2_reference": {
+    "Gaussian generative (LDA)": {
+      "accuracy": 0.8604651162790697,
+      "macro_f1": 0.8678476427990865
+    },
+    "Bayesian logistic regression": {
+      "accuracy": 0.8803986710963455,
+      "macro_f1": 0.8971465443927039
+    },
+    "Linear SVM (from scratch)": {
+      "accuracy": 0.8538205980066446,
+      "macro_f1": 0.8761270338856546
+    },
+    "RBF-kernel SVM": {
+      "accuracy": 0.9435215946843853,
+      "macro_f1": 0.9440905808219346
+    }
+  },
+  "mcnemar": {
+    "model_a": "Soft-voting ensemble (GB + RF + SVM)",
+    "model_b": "RBF-kernel SVM (Unit 2)",
+    "a_right_b_wrong": 8,
+    "a_wrong_b_right": 0,
+    "p_value_exact": 0.0078125
+  },
+  "importances_rf": {
+    "perimeter_mm": 0.239,
+    "area_mm2": 0.1431,
+    "length_mm": 0.1409,
+    "edge_distance": 0.0838,
+    "width_mm": 0.0669,
+    "centre_distance": 0.0667,
+    "contrast": 0.0493,
+    "mean_gray": 0.0429,
+    "compactness": 0.0414,
+    "aspect_ratio": 0.0344,
+    "edge_strength": 0.0279,
+    "extent": 0.0256,
+    "solidity": 0.0119,
+    "mean_hue": 0.0088,
+    "mean_saturation": 0.0066,
+    "std_gray": 0.0054,
+    "body_mm": 0.0031,
+    "n_parts": 0.0024
+  },
+  "importances_gb": {
+    "perimeter_mm": 0.5444,
+    "edge_distance": 0.2327,
+    "area_mm2": 0.082,
+    "centre_distance": 0.047,
+    "contrast": 0.0242,
+    "aspect_ratio": 0.0147,
+    "length_mm": 0.0144,
+    "edge_strength": 0.0116,
+    "extent": 0.0104,
+    "mean_gray": 0.0074,
+    "width_mm": 0.0067,
+    "mean_hue": 0.0017,
+    "mean_saturation": 0.0012,
+    "compactness": 0.0008,
+    "std_gray": 0.0006,
+    "solidity": 0.0001,
+    "n_parts": 0.0001,
+    "body_mm": 0.0
+  }
+}
