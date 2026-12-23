@@ -3,7 +3,7 @@
 
 ML Project Report · generated 2026-10-30 from the project's result files
 
-**Author:** Balasudhan R (RA2411003012164)
+**Author:** Balasudhan R
 
 **Repository:** https://github.com/BALASUDHAN1807/WaferSense-AI
 
