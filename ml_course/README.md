@@ -1,6 +1,6 @@
 # 21CSC305P Machine Learning - unit experiments on WaferSense data
 
-Author: Balasudhan R (RA2411003012164). Guide: Dr. Subalalitha C N, Professor.
+Author: Balasudhan R. Guide: Dr. Subalalitha C N, Professor.
 
 | Unit | Topic (course plan) | Notebook | Open in Colab |
 |---|---|---|---|

@@ -248,7 +248,7 @@ def build_report(ev, eda) -> str:
 
 ML Project Report · generated {date.today().isoformat()} from the project's result files
 
-**Author:** Balasudhan R (RA2411003012164)
+**Author:** Balasudhan R
 
 **Repository:** https://github.com/BALASUDHAN1807/WaferSense-AI
 
