@@ -1,17 +1,17 @@
-# Python 3.10 - 3.12 recommended
-torch>=2.2
-torchvision>=0.17
-ultralytics>=8.3        # YOLO11 detection + segmentation
-opencv-python
-numpy
-pandas
-matplotlib
-scikit-learn
-scikit-image
-pyyaml
-fastapi
-uvicorn[standard]
-python-multipart
-httpx
-streamlit
-pytest
+# Tested on Python 3.11 (the versions below are the ones CI installs and tests against)
+torch==2.16.0
+torchvision==0.29.2
+ultralytics==8.4.254        # YOLO11 detection + segmentation
+opencv-python==5.1.0.95
+numpy==2.4.6
+pandas==3.1.2
+matplotlib==3.11.2
+scikit-learn==1.9.1
+scikit-image==0.26.0
+pyyaml==6.0.5
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+python-multipart==0.0.37
+httpx==0.29.0
+streamlit==1.69.0
+pytest==9.2.0
