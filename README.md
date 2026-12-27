@@ -3,6 +3,10 @@
 
 ![CI](https://github.com/BALASUDHAN1807/WaferSense-AI/actions/workflows/ci.yml/badge.svg)
 
+![Demo: upload a frame, see the defects and the PASS / REWORK / SCRAP decision](docs/demo.gif)
+
+*Real model output on synthetic sample frames from `dataset/samples/` (recorded by running the inspection engine, not a screen capture of the web app).*
+
 An AI-powered quality inspection system that analyses camera images of semiconductor devices on a conveyor. It works in four steps:
 1. Detects every IC package with **YOLO11**.
 2. Segments its defects with **YOLO11-seg** or **U-Net**.
